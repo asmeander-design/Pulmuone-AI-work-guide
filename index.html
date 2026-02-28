@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 플랫폼 유형화 및 업무 활용 가이드</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --primary: #2563eb;
+      --primary-weak: #dbeafe;
+      --good: #065f46;
+      --good-bg: #d1fae5;
+      --warn: #92400e;
+      --warn-bg: #fef3c7;
+      --shadow: 0 8px 24px rgba(31, 41, 55, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f8fbff 0%, var(--bg) 120px);
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6 60%, #60a5fa);
+      color: white;
+      padding: 24px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      opacity: 0.95;
+      line-height: 1.5;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .hero-meta .pill {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .controls {
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    input[type="search"], select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .chips {
+      padding: 0 16px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pill.active {
+      border-color: #93c5fd;
+      background: var(--primary-weak);
+      color: #1d4ed8;
+    }
+
+    .summary {
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      border-top: 1px solid var(--line);
+      background: #fafcff;
+    }
+
+    .summary-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+      padding: 12px;
+    }
+
+    .summary-card .k {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-card .v {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+    }
+
+    .card-top {
+      padding: 14px 14px 10px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .tool-name {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 4px 8px;
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: #f9fafb;
+    }
+
+    .badge.good { color: var(--good); background: var(--good-bg); border-color: #a7f3d0; }
+    .badge.warn { color: var(--warn); background: var(--warn-bg); border-color: #fde68a; }
+
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      min-height: 38px;
+    }
+
+    .card-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .kv {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 6px 8px;
+      font-size: 12px;
+      align-items: start;
+    }
+
+    .kv .label { color: var(--muted); font-weight: 700; }
+    .kv .value { color: var(--text); line-height: 1.45; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 4px 8px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .card-actions a, .card-actions button {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .card-actions a.primary { background: var(--primary); border-color: var(--primary); color: white; }
+
+    .empty {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      background: white;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fff8e1;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .list {
+      padding: 8px 16px 16px;
+      margin: 0;
+    }
+
+    .list li { margin: 8px 0; line-height: 1.5; }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      width: min(760px, 100%);
+      max-height: 85vh;
+      overflow: auto;
+      background: white;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: white;
+    }
+    .modal-body { padding: 16px; }
+    .modal h3 { margin: 0; font-size: 18px; }
+    .close-btn { border: 1px solid var(--line); background: white; border-radius: 10px; padding: 8px 10px; cursor: pointer; }
+
+    @media (max-width: 1024px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .controls { grid-template-columns: 1fr 1fr; }
+      .summary { grid-template-columns: repeat(2, 1fr); }
+      .section-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 14px; }
+      .hero h1 { font-size: 22px; }
+      .controls { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .summary { grid-template-columns: 1fr; }
+      .kv { grid-template-columns: 72px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>AI 플랫폼 유형화 및 업무 활용 가이드</h1>
+      <p>
+        다양한 AI 플랫폼을 기능·용도 중심으로 유형화하고, 보고자료 준비/정보정리/초안작성 등 실무 목적에 맞게 재사용할 수 있도록 정리한 내부 활용용 웹페이지입니다.
+      </p>
+      <div style="margin-top:14px; display:grid; grid-template-columns: 1fr auto auto; gap:10px; align-items:center; background: rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); border-radius:14px; padding:10px 12px;">
+        <div style="min-width:0;">
+          <div style="font-size:12px; opacity:0.9;">작성자</div>
+          <div style="font-weight:700; line-height:1.35;">풀무원기술원 식품안전센터 BIO안전팀 이상용</div>
+        </div>
+        <div>
+          <div style="font-size:12px; opacity:0.9;">버전</div>
+          <div style="font-weight:700;">v1.0</div>
+        </div>
+        <div>
+          <div style="font-size:12px; opacity:0.9;">운영방식</div>
+          <div style="font-weight:700;">월별 업데이트</div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <span class="pill">DX 가시적 산출물</span>
+        <span class="pill">업무 재사용 가능</span>
+        <span class="pill">팀 공유형 가이드</span>
+        <span class="pill" id="updatedAtPill">최종 업데이트: -</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">검색 · 필터 · 정렬</div>
+        <div class="small muted">카드를 눌러 상세 활용 팁 확인</div>
+      </div>
+
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="툴명 / 설명 / 태그 / 활용 목적 검색 (예: 보고서, 요약, PPT)" />
+        <select id="categorySelect">
+          <option value="all">전체 카테고리</option>
+        </select>
+        <select id="sortSelect">
+          <option value="score_desc">추천도 높은순</option>
+          <option value="name_asc">이름 가나다순</option>
+          <option value="category_asc">카테고리순</option>
+          <option value="recent_desc">최근 업데이트순</option>
+        </select>
+        <button class="btn" id="resetBtn">초기화</button>
+      </div>
+
+      <div class="chips" id="purposeChips"></div>
+
+      <div class="summary">
+        <div class="summary-card"><div class="k">전체 도구</div><div class="v" id="totalCount">0</div></div>
+        <div class="summary-card"><div class="k">필터 결과</div><div class="v" id="filteredCount">0</div></div>
+        <div class="summary-card"><div class="k">카테고리 수</div><div class="v" id="categoryCount">0</div></div>
+        <div class="summary-card"><div class="k">업무 시나리오</div><div class="v" id="scenarioCount">4</div></div>
+      </div>
+    </section>
+
+    <div id="grid" class="grid" aria-live="polite"></div>
+    <div id="emptyState" class="empty" style="display:none;">조건에 맞는 도구가 없습니다. 검색어/필터를 조정해 주세요.</div>
+
+    <div class="section-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">권장 업무 활용 시나리오</div>
+        </div>
+        <ul class="list">
+          <li><strong>빠른 동향 파악:</strong> 검색/요약형 도구로 핵심 이슈를 먼저 정리하고, 보고 목적에 맞춰 재구성</li>
+          <li><strong>보고자료 초안 작성:</strong> 구조 설계 → 슬라이드 메시지 정리 → 문장 다듬기 순서로 분업 활용</li>
+          <li><strong>메일/공지 문안 정리:</strong> 초안을 만든 뒤 톤 조정(정중/간결/실무형) 및 중복 표현 제거</li>
+          <li><strong>회의/아이디어 정리:</strong> 브레인스토밍 결과를 항목화하고 실행가능한 액션 리스트로 전환</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">운영 원칙</div>
+        </div>
+        <ul class="list">
+          <li>민감정보/사내 기밀은 입력 금지 또는 비식별화 후 활용</li>
+          <li>AI 출력물은 최종 검토 후 사용 (사실관계·표현·법규 확인)</li>
+          <li>업무 목적 기준으로 도구를 선택하고, 결과물 품질 중심으로 평가</li>
+          <li>월 1회 이상 신규 도구·업데이트 동향 점검</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="footer-note">
+      <strong>메모:</strong> 본 페이지는 “단순 사용”이 아닌 <strong>AI 플랫폼 유형화 + 업무 활용 가이드화 + 재사용 가능한 웹페이지 산출물</strong>을 목표로 만든 DX 성과물 템플릿입니다. 실사용 기록(예: 보고자료 준비, 메일 초안, 요약 정리)과 함께 제시하면 업적 가시성이 더 높아지며, <strong>팀 내 반복 업무에 재사용 가능한 디지털 업무자산</strong>으로 운영할 수 있습니다.
+    </div>
+  </div>
+
+  <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">도구 상세</h3>
+        <button class="close-btn" id="closeModalBtn">닫기</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const tools = [
+      {
+        id: 1,
+        name: "ChatGPT",
+        category: "문서작성/요약",
+        type: "범용 생성형 AI",
+        score: 5,
+        pricing: "유·무료 플랜",
+        status: "활용중",
+        summary: "문서 초안, 요약, 문장 다듬기, 구조화, 질의응답에 강한 범용 도구",
+        purposes: ["보고서 초안", "메일 문안", "요약", "슬라이드 구조화"],
+        useCase: "보고자료 메시지 정리, 메일 회신 초안, 정책/자료 요약, 표현 다듬기",
+        strengths: "대화형 반복 수정이 쉬워 실무 문서 품질을 빠르게 끌어올리기 좋음",
+        cautions: "최신 정보·사실관계는 별도 검증 필요. 민감정보 입력 주의",
+        url: "https://chatgpt.com",
+        updated: "2026-02-20"
+      },
+      {
+        id: 2,
+        name: "Perplexity",
+        category: "리서치/검색",
+        type: "검색 결합형 AI",
+        score: 4,
+        pricing: "유·무료 플랜",
+        status: "활용중",
+        summary: "검색 기반 답변과 출처 확인이 용이하여 빠른 동향 파악에 적합",
+        purposes: ["동향 파악", "요약", "근거 확인"],
+        useCase: "최신 이슈 조사 후 핵심 포인트 추출, 참고 링크 확인",
+        strengths: "출처 기반 탐색에 유리하여 초기 조사 시간을 단축",
+        cautions: "출처 신뢰도 선별 필요, 최종 문장화는 별도 정리 권장",
+        url: "https://www.perplexity.ai",
+        updated: "2026-02-18"
+      },
+      {
+        id: 3,
+        name: "Claude",
+        category: "문서작성/분석",
+        type: "장문 처리형 AI",
+        score: 4,
+        pricing: "유·무료 플랜",
+        status: "활용중",
+        summary: "긴 문서 검토, 정리, 톤 조정에 유용한 장문 중심 도구",
+        purposes: ["장문 요약", "보고서 초안", "표현 정제"],
+        useCase: "긴 회의록/정책문 초안 정리, 문체 통일",
+        strengths: "긴 텍스트 맥락 유지 및 정리 품질이 안정적",
+        cautions: "최종 사실 검증 필요, 사내 기준 표현으로 재점검 필요",
+        url: "https://claude.ai",
+        updated: "2026-02-15"
+      },
+      {
+        id: 4,
+        name: "Gemini",
+        category: "문서작성/리서치",
+        type: "범용 생성형 AI",
+        score: 4,
+        pricing: "유·무료 플랜",
+        status: "시험활용",
+        summary: "검색 및 문서작성 보조를 함께 활용하기 좋은 범용 AI",
+        purposes: ["요약", "보고서 초안", "동향 파악"],
+        useCase: "자료 개요 정리, 초안 비교 작성, 대안 표현 확보",
+        strengths: "다양한 관점의 초안 비교에 유리",
+        cautions: "최종 문구는 조직 톤앤매너에 맞게 재정리 필요",
+        url: "https://gemini.google.com",
+        updated: "2026-02-17"
+      },
+      {
+        id: 5,
+        name: "Microsoft Copilot",
+        category: "사무생산성",
+        type: "오피스 연계 AI",
+        score: 3,
+        pricing: "조직 라이선스 의존",
+        status: "환경의존",
+        summary: "Word/PowerPoint/Excel 등 업무 도구와 연계 활용 가능",
+        purposes: ["보고서 초안", "요약", "회의 정리"],
+        useCase: "오피스 문서 초안/요약/구조 정리",
+        strengths: "기존 업무도구 연계 시 편의성 우수",
+        cautions: "권한/라이선스/보안정책에 따라 활용 범위 달라짐",
+        url: "https://copilot.microsoft.com",
+        updated: "2026-02-03"
+      },
+      {
+        id: 6,
+        name: "DeepL Write / Translate",
+        category: "번역/문장개선",
+        type: "번역·문장 개선",
+        score: 4,
+        pricing: "유·무료 플랜",
+        status: "활용중",
+        summary: "번역 및 문장 표현 보정에 유용",
+        purposes: ["번역", "메일 문안", "표현 정제"],
+        useCase: "영문 메일/서류 표현 보정, 번역 초안 작성",
+        strengths: "문장 자연스러움 개선에 도움",
+        cautions: "전문 용어/법규 용어는 최종 확인 필요",
+        url: "https://www.deepl.com",
+        updated: "2026-02-09"
+      },
+      {
+        id: 7,
+        name: "NotebookLM",
+        category: "리서치/문서기반",
+        type: "자료 기반 정리",
+        score: 4,
+        pricing: "유·무료 플랜",
+        status: "시험활용",
+        summary: "업로드 문서 중심으로 요약·질의응답·정리에 적합",
+        purposes: ["문서 요약", "근거 확인", "회의 준비"],
+        useCase: "내부 자료/논문 기반 질의응답 및 핵심 정리",
+        strengths: "자료 중심 맥락화에 유리",
+        cautions: "입력 자료 범위에 따라 답변 품질이 제한됨",
+        url: "https://notebooklm.google.com",
+        updated: "2026-02-08"
+      },
+      {
+        id: 8,
+        name: "Gamma",
+        category: "PPT/문서 시각화",
+        type: "프레젠테이션 생성",
+        score: 4,
+        pricing: "유·무료 플랜",
+        status: "시험활용",
+        summary: "초기 슬라이드 구성과 레이아웃 자동화에 유용",
+        purposes: ["슬라이드 구조화", "보고자료 초안"],
+        useCase: "아이디어 초안을 빠르게 슬라이드 형태로 가시화",
+        strengths: "초안 속도가 빠르고 템플릿 가시성이 좋음",
+        cautions: "세부 메시지/디자인은 수작업 보정 필요",
+        url: "https://gamma.app",
+        updated: "2026-01-29"
+      },
+      {
+        id: 9,
+        name: "Canva AI",
+        category: "디자인/이미지",
+        type: "디자인 보조 AI",
+        score: 3,
+        pricing: "유·무료 플랜",
+        status: "활용중",
+        summary: "디자인 템플릿 기반으로 시각자료 제작을 빠르게 지원",
+        purposes: ["시각화", "보고자료 초안", "이미지 제작"],
+        useCase: "사내 공유용 카드뉴스/간단 인포그래픽 제작",
+        strengths: "템플릿 기반 제작이 쉬움",
+        cautions: "브랜드 가이드/사내 톤앤매너 반영 필요",
+        url: "https://www.canva.com",
+        updated: "2026-02-11"
+      },
+      {
+        id: 10,
+        name: "Napkin",
+        category: "시각화/도식화",
+        type: "아이디어 시각화",
+        score: 3,
+        pricing: "유·무료 플랜",
+        status: "시험활용",
+        summary: "텍스트 아이디어를 간단한 다이어그램/시각 구조로 전환",
+        purposes: ["시각화", "슬라이드 구조화"],
+        useCase: "프로세스 흐름/개념 관계를 회의자료용으로 구조화",
+        strengths: "비개발자도 빠르게 도식화 가능",
+        cautions: "정밀한 도식 편집은 추가 도구 필요",
+        url: "https://www.napkin.ai",
+        updated: "2026-02-05"
+      },
+      {
+        id: 11,
+        name: "GitHub Copilot",
+        category: "코딩/자동화",
+        type: "개발 보조 AI",
+        score: 3,
+        pricing: "유료 중심",
+        status: "필요시활용",
+        summary: "코드 초안/반복작업 자동화 스크립트 작성 보조",
+        purposes: ["코드 초안", "자동화"],
+        useCase: "간단한 데이터 처리 스크립트, HTML/JS 초안 작성",
+        strengths: "반복적인 코드 작성 속도 향상",
+        cautions: "코드 검증/보안 점검 필수",
+        url: "https://github.com/features/copilot",
+        updated: "2026-01-18"
+      },
+      {
+        id: 12,
+        name: "Excel + AI 보조",
+        category: "데이터분석/정리",
+        type: "실무 분석 보조",
+        score: 4,
+        pricing: "기존 업무도구 기반",
+        status: "활용중",
+        summary: "엑셀 데이터 정리/해석 포인트 도출 시 AI를 보조로 활용하는 방식",
+        purposes: ["데이터 정리", "요약", "보고서 초안"],
+        useCase: "표 해석 포인트 정리, 결과 문장화, 보고용 표현 정리",
+        strengths: "기존 업무 파일과 결합해 바로 실무 적용 가능",
+        cautions: "수치/계산식/단위는 직접 검산 필요",
+        url: "https://www.microsoft.com/microsoft-365/excel",
+        updated: "2026-02-14"
+      },
+      {
+        id: 13,
+        name: "Notion AI",
+        category: "지식정리/회의",
+        type: "노트·문서 AI",
+        score: 3,
+        pricing: "유료 기능 포함",
+        status: "시험활용",
+        summary: "회의 기록, 작업 메모, 지식 정리를 문서 중심으로 관리",
+        purposes: ["회의 정리", "요약", "지식 정리"],
+        useCase: "회의 메모를 실행항목 중심으로 재정리",
+        strengths: "문서형 지식 축적과 템플릿 활용에 편리",
+        cautions: "사내 보안정책 및 외부 저장 허용 범위 확인 필요",
+        url: "https://www.notion.so/product/ai",
+        updated: "2026-01-22"
+      },
+      {
+        id: 14,
+        name: "Felo / You.com 계열 검색형 AI",
+        category: "리서치/검색",
+        type: "대안 검색형 AI",
+        score: 3,
+        pricing: "서비스별 상이",
+        status: "탐색중",
+        summary: "대안 검색형 AI 비교를 위한 탐색용 카테고리",
+        purposes: ["동향 파악", "비교 검토"],
+        useCase: "주요 도구 외 대안 솔루션 비교 탐색",
+        strengths: "도구 선택 폭 확대",
+        cautions: "서비스 안정성·출처 품질 편차 확인 필요",
+        url: "https://you.com",
+        updated: "2026-02-07"
+      },
+      {
+        id: 15,
+        name: "Runway / Pika 계열",
+        category: "영상/콘텐츠",
+        type: "영상 생성 AI",
+        score: 2,
+        pricing: "서비스별 상이",
+        status: "관심분야",
+        summary: "영상 기반 콘텐츠 제작 가능성 파악용 카테고리",
+        purposes: ["콘텐츠 시안", "시각화"],
+        useCase: "사내 교육/홍보용 시안 아이디어 탐색(필요시)",
+        strengths: "시각적 임팩트 있는 시안 검토 가능",
+        cautions: "실무 활용 빈도 낮음, 시간 대비 효율 검토 필요",
+        url: "https://runwayml.com",
+        updated: "2026-01-30"
+      },
+      {
+        id: 16,
+        name: "Otter / Fireflies 계열",
+        category: "회의/녹취정리",
+        type: "회의록 자동화",
+        score: 3,
+        pricing: "서비스별 상이",
+        status: "환경의존",
+        summary: "회의 내용 기록·요약 자동화를 위한 카테고리",
+        purposes: ["회의 정리", "요약", "액션아이템 정리"],
+        useCase: "회의 후 액션아이템 및 요약 정리 자동화",
+        strengths: "회의록 정리 시간 절감 가능",
+        cautions: "회의 보안/녹취 허용 여부 사전 확인 필수",
+        url: "https://otter.ai",
+        updated: "2026-02-01"
+      }
+    ];
+
+    const state = {
+      search: "",
+      category: "all",
+      sort: "score_desc",
+      selectedPurpose: "all"
+    };
+
+    const purposePool = [
+      "all",
+      ...Array.from(new Set(tools.flatMap(t => t.purposes))).sort((a, b) => a.localeCompare(b, 'ko'))
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const gridEl = $("grid");
+    const emptyEl = $("emptyState");
+    const searchInput = $("searchInput");
+    const categorySelect = $("categorySelect");
+    const sortSelect = $("sortSelect");
+    const resetBtn = $("resetBtn");
+    const purposeChipsEl = $("purposeChips");
+    const totalCountEl = $("totalCount");
+    const filteredCountEl = $("filteredCount");
+    const categoryCountEl = $("categoryCount");
+    const updatedAtPill = $("updatedAtPill");
+    const detailModal = $("detailModal");
+    const modalBody = $("modalBody");
+    const modalTitle = $("modalTitle");
+    const closeModalBtn = $("closeModalBtn");
+
+    function init() {
+      const categories = Array.from(new Set(tools.map(t => t.category))).sort((a, b) => a.localeCompare(b, 'ko'));
+      categories.forEach(cat => {
+        const op = document.createElement('option');
+        op.value = cat;
+        op.textContent = cat;
+        categorySelect.appendChild(op);
+      });
+
+      purposeChipsEl.innerHTML = '';
+      purposePool.forEach(p => {
+        const chip = document.createElement('button');
+        chip.className = 'pill' + (p === 'all' ? ' active' : '');
+        chip.type = 'button';
+        chip.dataset.value = p;
+        chip.textContent = p === 'all' ? '전체 목적' : p;
+        chip.addEventListener('click', () => {
+          state.selectedPurpose = p;
+          renderPurposeChips();
+          render();
+        });
+        purposeChipsEl.appendChild(chip);
+      });
+
+      renderPurposeChips();
+      bindEvents();
+      render();
+      totalCountEl.textContent = String(tools.length);
+      categoryCountEl.textContent = String(categories.length);
+      updatedAtPill.textContent = `최종 업데이트: ${new Date().toLocaleDateString('ko-KR')}`;
+    }
+
+    function bindEvents() {
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value.trim().toLowerCase();
+        render();
+      });
+
+      categorySelect.addEventListener('change', (e) => {
+        state.category = e.target.value;
+        render();
+      });
+
+      sortSelect.addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        render();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        state.search = '';
+        state.category = 'all';
+        state.sort = 'score_desc';
+        state.selectedPurpose = 'all';
+        searchInput.value = '';
+        categorySelect.value = 'all';
+        sortSelect.value = 'score_desc';
+        renderPurposeChips();
+        render();
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      detailModal.addEventListener('click', (e) => {
+        if (e.target === detailModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && detailModal.classList.contains('open')) closeModal();
+      });
+    }
+
+    function renderPurposeChips() {
+      [...purposeChipsEl.querySelectorAll('.pill')].forEach(el => {
+        el.classList.toggle('active', el.dataset.value === state.selectedPurpose);
+      });
+    }
+
+    function getFilteredTools() {
+      let result = [...tools];
+
+      if (state.category !== 'all') {
+        result = result.filter(t => t.category === state.category);
+      }
+
+      if (state.selectedPurpose !== 'all') {
+        result = result.filter(t => t.purposes.includes(state.selectedPurpose));
+      }
+
+      if (state.search) {
+        result = result.filter(t => {
+          const blob = [
+            t.name, t.category, t.type, t.summary, t.useCase, t.strengths, t.cautions,
+            ...(t.purposes || [])
+          ].join(' ').toLowerCase();
+          return blob.includes(state.search);
+        });
+      }
+
+      result.sort(sortFn(state.sort));
+      return result;
+    }
+
+    function sortFn(mode) {
+      switch (mode) {
+        case 'name_asc':
+          return (a, b) => a.name.localeCompare(b.name, 'ko');
+        case 'category_asc':
+          return (a, b) => (a.category.localeCompare(b.category, 'ko') || a.name.localeCompare(b.name, 'ko'));
+        case 'recent_desc':
+          return (a, b) => new Date(b.updated) - new Date(a.updated);
+        case 'score_desc':
+        default:
+          return (a, b) => (b.score - a.score) || a.name.localeCompare(b.name, 'ko');
+      }
+    }
+
+    function render() {
+      const filtered = getFilteredTools();
+      filteredCountEl.textContent = String(filtered.length);
+
+      gridEl.innerHTML = '';
+      emptyEl.style.display = filtered.length ? 'none' : 'block';
+
+      filtered.forEach(tool => gridEl.appendChild(renderCard(tool)));
+    }
+
+    function renderCard(tool) {
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const statusClass = tool.status === '활용중' ? 'good' : (tool.status === '시험활용' ? 'warn' : '');
+      const scoreText = '★'.repeat(tool.score) + '☆'.repeat(5 - tool.score);
+
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="title-row">
+            <h2 class="tool-name">${escapeHtml(tool.name)}</h2>
+            <span class="badge ${statusClass}">${escapeHtml(tool.status)}</span>
+          </div>
+          <p class="subtitle">${escapeHtml(tool.summary)}</p>
+        </div>
+        <div class="card-body">
+          <div class="kv"><div class="label">카테고리</div><div class="value">${escapeHtml(tool.category)}</div></div>
+          <div class="kv"><div class="label">유형</div><div class="value">${escapeHtml(tool.type)}</div></div>
+          <div class="kv"><div class="label">추천도</div><div class="value">${scoreText}</div></div>
+          <div class="kv"><div class="label">주요 활용</div><div class="value">${escapeHtml(tool.useCase)}</div></div>
+          <div class="tags">${tool.purposes.map(p => `<span class="tag">${escapeHtml(p)}</span>`).join('')}</div>
+          <div class="card-actions">
+            <button type="button" data-action="detail">상세 보기</button>
+            <a class="primary" href="${tool.url}" target="_blank" rel="noopener">바로가기</a>
+          </div>
+        </div>
+      `;
+
+      card.querySelector('[data-action="detail"]').addEventListener('click', () => openDetail(tool));
+      return card;
+    }
+
+    function openDetail(tool) {
+      modalTitle.textContent = `${tool.name} 상세 활용 가이드`;
+      modalBody.innerHTML = `
+        <div class="tags" style="margin-bottom:10px;">
+          <span class="tag">${escapeHtml(tool.category)}</span>
+          <span class="tag">${escapeHtml(tool.type)}</span>
+          <span class="tag">업데이트 ${escapeHtml(tool.updated)}</span>
+          <span class="tag">추천도 ${'★'.repeat(tool.score)}${'☆'.repeat(5-tool.score)}</span>
+        </div>
+
+        <div class="panel" style="box-shadow:none; margin:0 0 10px;">
+          <div class="panel-header"><div class="panel-title">업무 활용 포인트</div></div>
+          <div style="padding:14px 16px; line-height:1.6;">${escapeHtml(tool.useCase)}</div>
+        </div>
+
+        <div class="panel" style="box-shadow:none; margin:0 0 10px;">
+          <div class="panel-header"><div class="panel-title">강점</div></div>
+          <div style="padding:14px 16px; line-height:1.6;">${escapeHtml(tool.strengths)}</div>
+        </div>
+
+        <div class="panel" style="box-shadow:none; margin:0 0 10px;">
+          <div class="panel-header"><div class="panel-title">주의사항</div></div>
+          <div style="padding:14px 16px; line-height:1.6;">${escapeHtml(tool.cautions)}</div>
+        </div>
+
+        <div class="panel" style="box-shadow:none; margin:0;">
+          <div class="panel-header"><div class="panel-title">활용 목적 태그</div></div>
+          <div style="padding:14px 16px;" class="tags">${tool.purposes.map(p => `<span class="tag">${escapeHtml(p)}</span>`).join('')}</div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:8px;">
+          <a class="btn primary" href="${tool.url}" target="_blank" rel="noopener" style="text-decoration:none;">도구 페이지 열기</a>
+        </div>
+      `;
+      detailModal.classList.add('open');
+    }
+
+    function closeModal() {
+      detailModal.classList.remove('open');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    init();
+  </script>
+</body>
+</html>
